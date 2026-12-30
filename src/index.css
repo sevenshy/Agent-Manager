@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --am-canvas: #F7F7F5;
+  --am-surface: #FFFFFF;
+  --am-subtle: #F2F2EE;
+  --am-hover: #ECECE6;
+  --am-border: #E5E5DF;
+  --am-border-strong: #D1D1C8;
+  --am-ink: #141413;
+  --am-ink-secondary: #4B4B46;
+  --am-ink-muted: #76766F;
+  --am-accent: #1A1A18;
+  --am-accent-hover: #2E2E2A;
+  --am-ok: #0F6B4B;
+  --am-ok-bg: #EBF5F0;
+  --am-warn: #8A530B;
+  --am-warn-bg: #FBF3E4;
+  --am-err: #9F2222;
+  --am-err-bg: #FBECEC;
+}
+
+::selection {
+  background: #1A1A18;
+  color: #FFFFFF;
+}
+
+body {
+  font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+  color: var(--am-ink);
+  background: var(--am-canvas);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--am-ink);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4D4CC;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A8A89E;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

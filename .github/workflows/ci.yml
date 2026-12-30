@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Check for absolute Windows user paths in source and docs
+        shell: pwsh
+        run: |
+          $files = @()
+          $files += Get-ChildItem -Path src, electron, scripts, docs, .github -Recurse -File -Include *.ts,*.tsx,*.js,*.mjs,*.css,*.md,*.yml,*.yaml | Where-Object { $_.FullName -notmatch 'ci\.yml$' }
+          $files += Get-Item README.md, CHANGELOG.md, CONTRIBUTING.md, SECURITY.md
+          $hits = @($files | Select-String -Pattern 'C:\\Users\\[^\\<]+\\|Users/[^/<]+/' -CaseSensitive:$false)
+          if ($hits.Count -gt 0) {
+            $hits | ForEach-Object { Write-Error $_ }
+            exit 1
+          }
+          Write-Host "Source and docs path audit passed."

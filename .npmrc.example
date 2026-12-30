@@ -1,0 +1,2 @@
+# Optional registry mirror example (rename to .npmrc if needed locally; do NOT commit .npmrc)
+# registry=https://registry.npmmirror.com
